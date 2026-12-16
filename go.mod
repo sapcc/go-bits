@@ -13,7 +13,7 @@ require (
 	github.com/prometheus/client_golang v1.25.0
 	github.com/prometheus/common v0.74.0
 	github.com/rabbitmq/amqp091-go v1.17.0
-	github.com/sapcc/go-api-declarations v1.25.1
+	github.com/sapcc/go-api-declarations v1.26.0
 	go.xyrillian.de/gg v1.22.0
 	gopkg.in/yaml.v2 v2.4.0
 	gopkg.in/yaml.v3 v3.0.1
