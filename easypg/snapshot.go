@@ -36,7 +36,7 @@ const (
 		FROM information_schema.key_column_usage kcu
 		JOIN information_schema.table_constraints tc
 		ON tc.constraint_name = kcu.constraint_name
-		WHERE kcu.table_schema = 'public' AND kcu.table_name != 'schema_migrations' AND kcu.position_in_unique_constraint IS NULL AND (tc.constraint_type = 'PRIMARY KEY' OR ($1 IS NOT NULL AND tc.constraint_type = 'UNIQUE' AND REGEXP_LIKE(kcu.table_name, $1) = true))
+		WHERE kcu.table_schema = 'public' AND kcu.table_name != 'schema_migrations' AND kcu.position_in_unique_constraint IS NULL AND (tc.constraint_type = 'PRIMARY KEY' OR ($1::text IS NOT NULL AND tc.constraint_type = 'UNIQUE' AND REGEXP_LIKE(kcu.table_name, $1::text) = true))
 	`
 	listColumnDefaultsQuery = `
 		SELECT table_name, column_name, is_nullable, column_default FROM information_schema.columns
